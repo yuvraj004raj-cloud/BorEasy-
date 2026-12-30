@@ -1,1 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoveOn | Divorce Made Simple & Respectful</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
 
+<header>
+    <div class="nav-inner">
+        <a href="index.html" class="logo">Move<span>On</span></a>
+        <nav class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="services.html">Services</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html" class="btn">Start Free</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-inner">
+        <div>
+            <div class="eyebrow">Divorce Made Simple &amp; Respectful</div>
+            <h1>End one chapter.<br><em>Start your next.</em></h1>
+            <p>MoveOn helps you file for divorce — mutual consent or contested — with clear steps, court-ready documents, and zero confusion. A dignified way to move forward.</p>
+            <div class="hero-actions">
+                <a href="contact.html" class="btn">Start Your Confidential Assessment</a>
+                <a href="services.html" class="btn-outline">Explore Services</a>
+            </div>
+        </div>
+
+        <!-- ===== RIGHT SIDE CARD WITH SLIDER ===== -->
+        <div class="hero-card">
+            <div class="slider-wrap">
+
+                <div class="slide active">
+                    <span class="slide-icon">💡</span>
+                    <h3>Divorce Awareness</h3>
+                    <p>Understand your legal rights, the filing process, and the emotional journey — before you take the first step.</p>
+                </div>
+
+                <div class="slide">
+                    <span class="slide-icon">👨‍👩‍👧</span>
+                    <h3>Child Custody Awareness</h3>
+                    <p>Know how custody is decided, what courts look for, and how to put your child's wellbeing first.</p>
+                </div>
+
+                <div class="slide">
+                    <span class="slide-icon">⚖️</span>
+                    <h3>Contested Divorce Awareness</h3>
+                    <p>When agreement isn't possible, understand what a contested divorce involves and how to prepare.</p>
+                </div>
+
+                <div class="slide">
+                    <span class="slide-icon">💰</span>
+                    <h3>Property &amp; Alimony Awareness</h3>
+                    <p>Know your rights around asset division, maintenance, and financial security after separation.</p>
+                </div>
+
+                <div class="slide">
+                    <span class="slide-icon">🤝</span>
+                    <h3>Mediation Awareness</h3>
+                    <p>Resolve disputes respectfully — through mediation that saves time, money, and emotional strain.</p>
+                </div>
+
+            </div>
+
+            <!-- DOTS -->
+            <div class="slider-dots">
+                <button class="active" aria-label="Slide 1"></button>
+                <button aria-label="Slide 2"></button>
+                <button aria-label="Slide 3"></button>
+                <button aria-label="Slide 4"></button>
+                <button aria-label="Slide 5"></button>
+            </div>
+
+            <!-- STATS -->
+            <div class="stat-row">
+                <div class="stat"><strong>100%</strong><span>Confidential</span></div>
+                <div class="stat"><strong>Flat-Fee</strong><span>No surprises</span></div>
+                <div class="stat"><strong>All India</strong><span>Jurisdiction-ready</span></div>
+            </div>
+        </div>
+        <!-- ===== SLIDER CARD END ===== -->
+
+    </div>
+</section>
+
+<section class="section">
+    <h2>Why choose MoveOn</h2>
+    <p class="section-sub">Built for people who want a clear, respectful way forward.</p>
+    <div class="grid-3">
+        <div class="card">
+            <div class="icon">🎯</div>
+            <h3>Guided Process</h3>
+            <p>No legal jargon. Just clear questions and a path that makes sense.</p>
+        </div>
+        <div class="card">
+            <div class="icon">🔒</div>
+            <h3>Completely Private</h3>
+            <p>Your data is encrypted. Your story stays yours.</p>
+        </div>
+        <div class="card">
+            <div class="icon">💬</div>
+            <h3>Real Human Support</h3>
+            <p>Talk to people who understand — not just a chatbot.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section-full">
+    <div>
+        <h2>How it works</h2>
+        <p class="section-sub">Four simple steps — guided from start to finish.</p>
+        <div class="steps">
+            <div class="step"><h4>Answer Questions</h4><p>Our platform asks the right questions in the right order — no legal jargon.</p></div>
+            <div class="step"><h4>Review Documents</h4><p>Court-ready forms are generated automatically based on your answers.</p></div>
+            <div class="step"><h4>File with Confidence</h4><p>We check jurisdiction compliance before submission to your family court.</p></div>
+            <div class="step"><h4>Finalize &amp; Move On</h4><p>Receive clear next steps for your final hearing or decree.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Trusted by people starting over</h2>
+    <p class="section-sub">Real stories from users who found a calmer way forward.</p>
+    <div class="testimonials">
+        <div class="quote"><p>"The guided process made a stressful situation feel manageable. I always knew what to do next."</p><strong>— Sarah M., Bengaluru</strong></div>
+        <div class="quote"><p>"No hidden fees, no confusing forms. It was exactly the clarity I needed."</p><strong>— James R., Delhi</strong></div>
+    </div>
+</section>
+
+<section class="contact">
+    <div class="contact-inner">
+        <h2>Ready to start?</h2>
+        <p>Take the first step privately and respectfully.</p>
+        <a href="contact.html" class="btn btn-accent" style="display:inline-block;padding:15px 36px;font-size:15px;font-weight:700;">Get Your Free Assessment</a>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-inner">
+        <div>
+            <h4 style="color:var(--accent);font-size:22px;margin-bottom:10px;">MoveOn</h4>
+            <p style="line-height:1.7;">A dignified, guided way to file for divorce and start your next chapter.</p>
+        </div>
+        <div>
+            <h4>Quick Links</h4>
+            <a href="services.html">Services</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div>
+            <h4>Company</h4>
+            <a href="#">About Us</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 MoveOn. Template for educational purposes. Not legal advice.</p>
+    </div>
+</footer>
+
+<!-- ===== SLIDER SCRIPT ===== -->
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.slider-dots button');
+
+    function showSlide(i) {
+        slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+        dots.forEach((d, idx) => d.classList.toggle('active', idx === i));
+        currentSlide = i;
+    }
+
+    // dot click
+    dots.forEach((d, i) => d.addEventListener('click', () => showSlide(i)));
+
+    // auto rotate every 4 seconds
+    setInterval(() => {
+        showSlide((currentSlide + 1) % slides.length);
+    }, 4000);
+</script>
+
+</body>
+</html>
