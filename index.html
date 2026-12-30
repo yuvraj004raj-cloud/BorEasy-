@@ -191,7 +191,92 @@ footer { background: var(--dark); color: #9ca3af; padding: 40px 24px 28px; font-
     text-align: center; padding-top: 24px;
     border-top: 1px solid rgba(255,255,255,0.08); color: #6b7a8f; font-size: 12px;
 }
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slideshow</title>
+    <style>
+        .slideshow-container {
+            position: relative;
+            max-width: 100%;
+            margin: auto;
+            overflow: hidden;
+        }
 
+        .slide {
+            display: none;
+            width: 100%;
+        }
+
+        .slide img {
+            width: 100%;
+            height: auto;
+            object-fit: contain; /* या cover रखें */
+        }
+
+        /* स्लाइड्स के लिए एनीमेशन */
+        .fade {
+            animation-name: fade;
+            animation-duration: 2s;
+        }
+
+        @keyframes fade {
+            from {opacity: .4}
+            to {opacity: 1}
+        }
+    </style>
+</head>
+<body>
+
+<div class="slideshow-container">
+
+    <div class="slide fade">
+        <img src="./images/1001002616.jpg" alt="Slide 1">
+    </div>
+
+    <div class="slide fade">
+        <img src="./images/1001002621.webp" alt="Slide 2">
+    </div>
+
+    <div class="slide fade">
+        <img src="./images/1001002624.jpg" alt="Slide 3">
+    </div>
+
+    <div class="slide fade">
+        <img src="./images/1001002619.jpg" alt="Slide 4">
+    </div>
+
+    <div class="slide fade">
+        <img src="./images/1001002611.jpg" alt="Slide 5">
+    </div>
+
+    <div class="slide fade">
+        <img src="./images/1001002711.jpg" alt="Slide 6">
+    </div>
+
+</div>
+
+<script>
+    let slideIndex = 0;
+    showSlides();
+
+    function showSlides() {
+        let i;
+        let slides = document.getElementsByClassName("slide");
+        for (i = 0; i < slides.length; i++) {
+            slides[i].style.display = "none";  
+        }
+        slideIndex++;
+        if (slideIndex > slides.length) {slideIndex = 1}    
+        slides[slideIndex-1].style.display = "block";  
+        setTimeout(showSlides, 3000); // 3 सेकंड में बदलने के लिए
+    }
+</script>
+
+</body>
+</html>
 @media (max-width: 900px) {
     .hero-inner { grid-template-columns: 1fr; gap: 36px; }
     .hero h1 { font-size: 34px; }
