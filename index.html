@@ -8,15 +8,19 @@
 <style>
 :root {
     --primary: #2b5d7a;
+    --primary-dark: #1f4459;
     --accent: #e8a87c;
+    --accent-dark: #d89568;
     --dark: #1f2d3d;
     --light: #f7f4ef;
     --gray: #6b7a8f;
     --white: #ffffff;
-    --radius: 12px;
-    --shadow: 0 6px 24px rgba(31,45,61,0.08);
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(31, 45, 61, 0.10);
 }
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     color: var(--dark);
@@ -26,81 +30,96 @@ body {
 }
 a { text-decoration: none; color: inherit; }
 
-/* HEADER */
+/* ===== HEADER ===== */
 header {
-    background: var(--white);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
     padding: 16px 24px;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    box-shadow: 0 2px 14px rgba(0,0,0,0.05);
     position: sticky; top: 0; z-index: 100;
 }
 .nav-inner {
     max-width: 1160px; margin: auto;
     display: flex; justify-content: space-between; align-items: center;
 }
-.logo { font-size: 22px; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; }
+.logo { font-size: 24px; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; }
 .logo span { color: var(--accent); }
 .nav-links { display: flex; gap: 26px; align-items: center; }
 .nav-links a { font-size: 14px; font-weight: 500; color: var(--gray); transition: color 0.2s; }
 .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 26px;
+    color: var(--primary);
+    cursor: pointer;
+}
+
 .btn {
     display: inline-block; background: var(--primary); color: var(--white);
-    padding: 11px 26px; border-radius: 8px; font-size: 14px; font-weight: 600;
-    transition: all 0.2s; border: none; cursor: pointer;
+    padding: 12px 26px; border-radius: 8px; font-size: 14px; font-weight: 600;
+    transition: all 0.25s; border: none; cursor: pointer;
 }
-.btn:hover { background: #1f4459; transform: translateY(-1px); }
+.btn:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(43,93,122,0.22); }
 .btn-accent { background: var(--accent); color: var(--dark); }
-.btn-accent:hover { background: #d89568; }
-.btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+.btn-accent:hover { background: var(--accent-dark); }
+.btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); padding: 10px 24px; border-radius: 8px; font-size: 14px; font-weight: 600; transition: all 0.25s; }
 .btn-outline:hover { background: var(--primary); color: var(--white); }
 
-/* HERO */
-.hero { background: linear-gradient(135deg, #f0f6fa 0%, #fdf6f0 100%); padding: 80px 24px; }
+/* ===== HERO ===== */
+.hero { background: linear-gradient(135deg, #f0f6fa 0%, #fdf6f0 100%); padding: 72px 24px; }
 .hero-inner {
     max-width: 1160px; margin: auto;
-    display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center;
+    display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 52px; align-items: center;
 }
 .eyebrow {
     text-transform: uppercase; letter-spacing: 1.8px; font-size: 12px;
-    font-weight: 700; color: var(--accent); margin-bottom: 14px;
+    font-weight: 700; color: var(--accent-dark); margin-bottom: 14px;
 }
 .hero h1 { font-size: 46px; line-height: 1.15; margin-bottom: 18px; font-weight: 800; }
 .hero h1 em { color: var(--primary); font-style: normal; }
 .hero p { font-size: 17px; color: var(--gray); margin-bottom: 30px; max-width: 540px; }
 .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
 .hero-card {
-    background: var(--white); padding: 24px; border-radius: var(--radius);
+    background: var(--white); padding: 22px; border-radius: var(--radius);
     box-shadow: var(--shadow); border-top: 4px solid var(--accent);
 }
-.stat-row { display: flex; gap: 20px; padding-top: 18px; border-top: 1px solid #eef1f4; }
-.stat strong { display: block; font-size: 20px; color: var(--primary); font-weight: 700; }
+.stat-row {
+    display: flex; justify-content: space-between; gap: 16px;
+    padding-top: 16px; border-top: 1px solid #eef1f4;
+}
+.stat strong { display: block; font-size: 19px; color: var(--primary); font-weight: 700; }
 .stat span { font-size: 12px; color: var(--gray); }
 
-/* ===== HERO SLIDER (4 PHOTO SLIDES) ===== */
+/* ===== UPGRADED 4-PHOTO SLIDER ===== */
 .slider-wrap {
     position: relative;
-    height: 300px;
-    border-radius: 10px;
+    height: 360px;
+    border-radius: 12px;
     overflow: hidden;
-    margin-bottom: 16px;
-    background: #eef1f4;
+    margin-bottom: 14px;
+    background: #1f2d3d;
 }
 .slide {
     display: none;
     position: relative;
     width: 100%;
     height: 100%;
-    animation: slideFade 0.6s ease;
+    animation: slideFade 0.55s ease;
 }
 .slide.active { display: block; }
 @keyframes slideFade {
-    from { opacity: 0; transform: translateY(10px); }
-    to   { opacity: 1; transform: translateY(0); }
+    from { opacity: 0.25; transform: scale(1.03); }
+    to   { opacity: 1; transform: scale(1); }
 }
 .slide img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
+    object-position: center 25%;
     display: block;
 }
 .slide-caption {
@@ -113,13 +132,56 @@ header {
     border-radius: 20px;
     font-size: 13px;
     font-weight: 600;
-    backdrop-filter: blur(4px);
+    backdrop-filter: blur(6px);
+}
+.slide-counter {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Prev / Next Buttons */
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--dark);
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    z-index: 5;
+}
+.slider-btn:hover { background: var(--white); transform: translateY(-50%) scale(1.08); }
+.slider-btn.prev { left: 10px; }
+.slider-btn.next { right: 10px; }
+
+.slider-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 .slider-dots {
     display: flex;
     gap: 6px;
-    margin-bottom: 18px;
-    justify-content: center;
+    align-items: center;
 }
 .slider-dots button {
     width: 8px;
@@ -137,11 +199,29 @@ header {
     border-radius: 4px;
 }
 
-/* SECTIONS */
+/* Upload Photos Button */
+.upload-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #eef4f8;
+    color: var(--primary);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px dashed var(--primary);
+    transition: all 0.2s;
+}
+.upload-label:hover { background: var(--primary); color: var(--white); }
+#photoUpload { display: none; }
+
+/* ===== SECTIONS ===== */
 .section { padding: 76px 24px; max-width: 1160px; margin: auto; }
 .section-full { background: var(--light); padding: 76px 24px; }
 .section-full > div { max-width: 1160px; margin: auto; }
-.section h2 { font-size: 32px; text-align: center; margin-bottom: 12px; font-weight: 800; }
+.section h2, .section-full h2 { font-size: 32px; text-align: center; margin-bottom: 12px; font-weight: 800; }
 .section-sub {
     text-align: center; color: var(--gray); margin-bottom: 44px;
     font-size: 16px; max-width: 600px; margin-left: auto; margin-right: auto;
@@ -162,7 +242,9 @@ header {
 .step {
     text-align: center; padding: 28px 18px; background: var(--white);
     border-radius: var(--radius); box-shadow: 0 3px 14px rgba(31,45,61,0.06);
+    transition: transform 0.25s;
 }
+.step:hover { transform: translateY(-4px); }
 .step::before {
     counter-increment: step; content: counter(step);
     display: inline-flex; align-items: center; justify-content: center;
@@ -182,12 +264,12 @@ header {
 .quote strong { font-size: 14px; color: var(--primary); font-weight: 700; }
 
 .contact {
-    background: linear-gradient(135deg, var(--primary) 0%, #1f4459 100%);
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
     color: var(--white); padding: 76px 24px;
 }
 .contact-inner { max-width: 620px; margin: auto; text-align: center; }
 .contact h2 { color: var(--white); font-size: 30px; margin-bottom: 12px; }
-.contact p { color: rgba(255,255,255,0.82); margin-bottom: 30px; font-size: 16px; }
+.contact p { color: rgba(255,255,255,0.85); margin-bottom: 30px; font-size: 16px; }
 
 footer { background: var(--dark); color: #9ca3af; padding: 40px 24px 28px; font-size: 13px; }
 .footer-inner {
@@ -202,23 +284,36 @@ footer { background: var(--dark); color: #9ca3af; padding: 40px 24px 28px; font-
     border-top: 1px solid rgba(255,255,255,0.08); color: #6b7a8f; font-size: 12px;
 }
 
+/* ===== RESPONSIVE ===== */
 @media (max-width: 900px) {
     .hero-inner { grid-template-columns: 1fr; gap: 36px; }
     .hero h1 { font-size: 34px; }
     .grid-3 { grid-template-columns: 1fr; }
     .steps { grid-template-columns: repeat(2, 1fr); }
     .testimonials { grid-template-columns: 1fr; }
-    .nav-links a:not(.btn) { display: none; }
     .footer-inner { grid-template-columns: 1fr; gap: 24px; }
+
+    .menu-toggle { display: block; }
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 66px;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        flex-direction: column;
+        padding: 20px;
+        gap: 16px;
+        box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+    }
+    .nav-links.open { display: flex; }
 }
 @media (max-width: 600px) {
     .steps { grid-template-columns: 1fr; }
-    .hero { padding: 56px 20px; }
-    .section { padding: 56px 20px; }
-    .section-full { padding: 56px 20px; }
+    .hero, .section, .section-full { padding: 52px 20px; }
     .hero h1 { font-size: 28px; }
-    .section h2 { font-size: 24px; }
-    .slider-wrap { height: 260px; }
+    .section h2, .section-full h2 { font-size: 24px; }
+    .slider-wrap { height: 320px; }
 }
 </style>
 </head>
@@ -228,7 +323,8 @@ footer { background: var(--dark); color: #9ca3af; padding: 40px 24px 28px; font-
 <header>
     <div class="nav-inner">
         <a href="index.html" class="logo">Move<span>On</span></a>
-        <nav class="nav-links">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
+        <nav class="nav-links" id="navLinks">
             <a href="index.html" class="active">Home</a>
             <a href="services.html">Services</a>
             <a href="pricing.html">Pricing</a>
@@ -251,42 +347,56 @@ footer { background: var(--dark); color: #9ca3af; padding: 40px 24px 28px; font-
             </div>
         </div>
 
-        <!-- ===== RIGHT SIDE CARD WITH 4 PHOTO SLIDER ===== -->
+        <!-- ===== RIGHT SIDE CARD WITH UPGRADED 4-PHOTO SLIDER ===== -->
         <div class="hero-card">
-            <div class="slider-wrap">
+            <div class="slider-wrap" id="sliderWrap">
 
                 <!-- Slide 1 -->
                 <div class="slide active">
-                    <img src="photo1.jpg" alt="Divorce Awareness">
+                    <img id="slideImg0" src="68420.jpg" alt="Photo 1">
+                    <span class="slide-counter">1 / 4</span>
                     <div class="slide-caption">💡 Divorce Awareness</div>
                 </div>
 
                 <!-- Slide 2 -->
                 <div class="slide">
-                    <img src="photo2.jpg" alt="Child Custody Awareness">
+                    <img id="slideImg1" src="66465.jpg" alt="Photo 2">
+                    <span class="slide-counter">2 / 4</span>
                     <div class="slide-caption">👨‍👩‍👧 Child Custody Awareness</div>
                 </div>
 
                 <!-- Slide 3 -->
                 <div class="slide">
-                    <img src="photo3.jpg" alt="Contested Divorce Awareness">
+                    <img id="slideImg2" src="66071.jpg" alt="Photo 3">
+                    <span class="slide-counter">3 / 4</span>
                     <div class="slide-caption">⚖️ Contested Divorce Awareness</div>
                 </div>
 
                 <!-- Slide 4 -->
                 <div class="slide">
-                    <img src="photo4.jpg" alt="Mediation Awareness">
+                    <img id="slideImg3" src="66067.jpg" alt="Photo 4">
+                    <span class="slide-counter">4 / 4</span>
                     <div class="slide-caption">🤝 Mediation Awareness</div>
                 </div>
 
+                <!-- Arrows -->
+                <button class="slider-btn prev" id="prevBtn" aria-label="Previous Slide">&#8249;</button>
+                <button class="slider-btn next" id="nextBtn" aria-label="Next Slide">&#8250;</button>
             </div>
 
-            <!-- 4 DOTS -->
-            <div class="slider-dots">
-                <button class="active" aria-label="Slide 1"></button>
-                <button aria-label="Slide 2"></button>
-                <button aria-label="Slide 3"></button>
-                <button aria-label="Slide 4"></button>
+            <!-- DOTS + DIRECT PHOTO UPLOAD BUTTON -->
+            <div class="slider-controls">
+                <div class="slider-dots">
+                    <button class="active" aria-label="Slide 1"></button>
+                    <button aria-label="Slide 2"></button>
+                    <button aria-label="Slide 3"></button>
+                    <button aria-label="Slide 4"></button>
+                </div>
+
+                <label for="photoUpload" class="upload-label">
+                    📷 4 फ़ोटो अपलोड करें
+                </label>
+                <input type="file" id="photoUpload" accept="image/*" multiple>
             </div>
 
             <!-- STATS -->
@@ -353,7 +463,7 @@ footer { background: var(--dark); color: #9ca3af; padding: 40px 24px 28px; font-
     <div class="contact-inner">
         <h2>Ready to start?</h2>
         <p>Take the first step privately and respectfully.</p>
-        <a href="contact.html" class="btn btn-accent" style="display:inline-block;padding:15px 36px;font-size:15px;font-weight:700;">Get Your Free Assessment</a>
+        <a href="contact.html" class="btn btn-accent" style="padding:15px 36px;font-size:15px;font-weight:700;">Get Your Free Assessment</a>
     </div>
 </section>
 
@@ -383,26 +493,55 @@ footer { background: var(--dark); color: #9ca3af; padding: 40px 24px 28px; font-
     </div>
 </footer>
 
-<!-- ===== SLIDER SCRIPT ===== -->
+<!-- ===== SCRIPTS ===== -->
 <script>
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+    });
+
+    // Slider Logic
     let currentSlide = 0;
     const slides = document.querySelectorAll('.slide');
     const dots = document.querySelectorAll('.slider-dots button');
+    const sliderWrap = document.getElementById('sliderWrap');
 
     function showSlide(i) {
-        slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
-        dots.forEach((d, idx) => d.classList.toggle('active', idx === i));
-        currentSlide = i;
+        currentSlide = (i + slides.length) % slides.length;
+        slides.forEach((s, idx) => s.classList.toggle('active', idx === currentSlide));
+        dots.forEach((d, idx) => d.classList.toggle('active', idx === currentSlide));
     }
 
-    // dot click
+    document.getElementById('prevBtn').addEventListener('click', () => showSlide(currentSlide - 1));
+    document.getElementById('nextBtn').addEventListener('click', () => showSlide(currentSlide + 1));
     dots.forEach((d, i) => d.addEventListener('click', () => showSlide(i)));
 
-    // auto rotate every 4 seconds
-    setInterval(() => {
-        showSlide((currentSlide + 1) % slides.length);
-    }, 4000);
-</script>
+    // Auto-rotate with Pause on Hover
+    let autoPlay = setInterval(() => showSlide(currentSlide + 1), 4000);
+    sliderWrap.addEventListener('mouseenter', () => clearInterval(autoPlay));
+    sliderWrap.addEventListener('mouseleave', () => {
+        autoPlay = setInterval(() => showSlide(currentSlide + 1), 4000);
+    });
 
-</body>
-</html>
+    // Touch Swipe Support for Mobile
+    let touchStartX = 0;
+    sliderWrap.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    sliderWrap.addEventListener('touchend', (e) => {
+        const diff = touchStartX - e.changedTouches[0].screenX;
+        if (Math.abs(diff) > 40) {
+            showSlide(diff > 0 ? currentSlide + 1 : currentSlide - 1);
+        }
+    }, { passive: true });
+
+    // Direct 4-Photo Upload into Slider
+    const photoUpload = document.getElementById('photoUpload');
+    photoUpload.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files).slice(0, 4);
+        files.forEach((file, index) => {
+            const imgEl = document.getElementById('slideImg' + index);
+            if (imgEl) {
+                imgE
