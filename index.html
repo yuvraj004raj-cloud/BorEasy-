@@ -1,562 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RoyalSpirits - Liquor E-Commerce Store</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background: radial-gradient(circle at top, #241a10 0%, #0f0b07 70%);
-      color: #f8f1e5;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-
-    .ad-container {
-      width: 100%;
-      max-width: 960px;
-      background: linear-gradient(155deg, #1b140d 0%, #241a11 55%, #140e08 100%);
-      border-radius: 20px;
-      padding: 28px 32px 34px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
-      border: 1.5px solid rgba(212, 163, 74, 0.35);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .age-pill {
-      background: rgba(212, 163, 74, 0.15);
-      border: 1px solid #d4a34a;
-      color: #f3c97a;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 6px 14px;
-      border-radius: 30px;
-    }
-
-    /* Logo */
-    .logo-box {
-      background: #120d08;
-      padding: 10px 22px;
-      border-radius: 12px;
-      border: 1px solid rgba(212, 163, 74, 0.45);
-      text-align: center;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
-    }
-
-    .logo-main {
-      font-size: 1.75rem;
-      font-weight: 900;
-      color: #f5d38c;
-      letter-spacing: -0.5px;
-    }
-
-    .logo-sub {
-      font-size: 0.55rem;
-      letter-spacing: 1.4px;
-      color: #bfa16c;
-      text-transform: uppercase;
-      margin-top: 2px;
-    }
-
-    /* Main 2-Column Grid */
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.08fr;
-      gap: 32px;
-      align-items: start;
-    }
-
-    .left-column {
-      border: 2px solid rgba(212, 163, 74, 0.35);
-      border-radius: 16px;
-      padding: 22px 18px 24px;
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    .ecommerce-title {
-      font-size: 2.1rem;
-      font-weight: 800;
-      color: #f5d38c;
-      margin-bottom: 16px;
-      text-align: center;
-      letter-spacing: 0.5px;
-    }
-
-    .product-card {
-      background: linear-gradient(145deg, #261c12, #171009);
-      border: 1px solid rgba(212, 163, 74, 0.28);
-      border-radius: 16px;
-      padding: 16px 14px 14px;
-      margin-bottom: 22px;
-      cursor: pointer;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-
-    .product-card:last-child { margin-bottom: 0; }
-
-    .product-card:hover {
-      transform: translateY(-4px);
-      border-color: #f5d38c;
-      box-shadow: 0 12px 26px rgba(212, 163, 74, 0.18);
-    }
-
-    .card-visual {
-      height: 140px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .card-visual svg {
-      width: 100%;
-      height: 100%;
-      max-height: 135px;
-    }
-
-    .card-badge {
-      display: table;
-      margin: 4px auto 0;
-      background: linear-gradient(90deg, #c9963b, #f5d38c, #c9963b);
-      color: #161009;
-      font-size: 0.88rem;
-      font-weight: 800;
-      padding: 6px 16px;
-      border-radius: 8px;
-    }
-
-    /* Right Column */
-    .right-column {
-      padding-top: 28px;
-    }
-
-    .main-heading {
-      font-size: 2.75rem;
-      font-weight: 900;
-      line-height: 1.14;
-      color: #f8e7c4;
-      margin-bottom: 16px;
-    }
-
-    .gold-divider {
-      width: 100%;
-      height: 3.5px;
-      background: linear-gradient(90deg, #d4a34a, #f5d38c, #9c7023);
-      border-radius: 4px;
-      margin-bottom: 24px;
-    }
-
-    .feature-list {
-      list-style: none;
-      margin-bottom: 28px;
-    }
-
-    .feature-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      font-size: 1.15rem;
-      font-weight: 500;
-      color: #eadbc2;
-      line-height: 1.4;
-      margin-bottom: 16px;
-    }
-
-    .feature-list li::before {
-      content: "";
-      width: 9px;
-      height: 9px;
-      background: #f5d38c;
-      border-radius: 50%;
-      flex-shrink: 0;
-      margin-top: 7px;
-      box-shadow: 0 0 8px #f5d38c;
-    }
-
-    .btn-group {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .cta-btn {
-      width: 100%;
-      border: none;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 1.3rem;
-      font-weight: 800;
-      padding: 15px 24px;
-      border-radius: 50px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      transition: transform 0.2s ease, filter 0.2s ease;
-    }
-
-    .cta-btn.primary {
-      background: linear-gradient(180deg, #f5d38c 0%, #d4a34a 50%, #9c7023 100%);
-      color: #140e08;
-      box-shadow: 0 8px 22px rgba(212, 163, 74, 0.35);
-    }
-
-    .cta-btn.whatsapp {
-      background: linear-gradient(180deg, #25d366, #128c7e);
-      color: #ffffff;
-      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.28);
-    }
-
-    .cta-btn:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.06);
-    }
-
-    .disclaimer {
-      margin-top: 18px;
-      font-size: 0.78rem;
-      color: #b8a483;
-      line-height: 1.45;
-      border-top: 1px solid rgba(212, 163, 74, 0.2);
-      padding-top: 12px;
-    }
-
-    /* Modal */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(4px);
-      display: none;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      z-index: 1000;
-    }
-
-    .modal-overlay.active { display: flex; }
-
-    .modal-box {
-      background: #1c140c;
-      border: 1.5px solid #d4a34a;
-      width: 100%;
-      max-width: 470px;
-      border-radius: 18px;
-      padding: 24px;
-      color: #f8f1e5;
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .modal-header h3 { color: #f5d38c; font-size: 1.3rem; }
-
-    .close-btn {
-      background: rgba(255,255,255,0.08);
-      border: none;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      color: #fff;
-      font-size: 1.2rem;
-      cursor: pointer;
-    }
-
-    .form-group { margin-bottom: 13px; }
-
-    .form-group label {
-      display: block;
-      font-size: 0.85rem;
-      color: #dfc392;
-      margin-bottom: 5px;
-      font-weight: 600;
-    }
-
-    .form-group input,
-    .form-group select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 9px;
-      border: 1px solid rgba(212, 163, 74, 0.4);
-      background: #120d08;
-      color: #fff;
-      font-family: inherit;
-      outline: none;
-    }
-
-    .age-check {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.85rem;
-      color: #f3c97a;
-      margin: 10px 0 14px;
-    }
-
-    .submit-btn {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 10px;
-      background: linear-gradient(180deg, #25d366, #128c7e);
-      color: #fff;
-      font-weight: 800;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-
-    @media (max-width: 840px) {
-      .main-grid { grid-template-columns: 1fr; }
-      .right-column { padding-top: 6px; }
-      .main-heading { font-size: 2.2rem; }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shaadi.com - Clone</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: #f8f9fa; color: #333; }
+        header { background: #fff; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .logo { font-size: 24px; font-weight: bold; color: #d6336c; }
+        nav a { margin: 0 15px; text-decoration: none; color: #555; font-size: 14px; }
+        nav a:hover { color: #d6336c; }
+        .btn { background: #d6336c; color: #fff; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 14px; }
+        .hero { background: #ffe3e9; padding: 60px 20px; text-align: center; }
+        .hero h1 { font-size: 36px; margin-bottom: 10px; }
+        .hero p { font-size: 18px; color: #555; margin-bottom: 20px; }
+        .hero .btn { font-size: 16px; padding: 12px 30px; }
+        .section { padding: 40px 20px; max-width: 1100px; margin: auto; }
+        .section h2 { text-align: center; margin-bottom: 30px; font-size: 26px; }
+        .grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+        .card { background: #fff; border-radius: 10px; padding: 20px; width: 300px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); text-align: center; }
+        .card h3 { margin-bottom: 8px; color: #d6336c; }
+        .card p { font-size: 14px; color: #666; }
+        footer { background: #222; color: #aaa; text-align: center; padding: 20px; font-size: 13px; margin-top: 30px; }
+    </style>
 </head>
 <body>
 
-  <div class="ad-container">
-    <!-- Top Bar -->
-    <div class="top-bar">
-      <div class="age-pill">🔞 21+ / Legal Drinking Age Only</div>
-      <div class="logo-box">
-        <div class="logo-main">RoyalSpirits</div>
-        <div class="logo-sub">LIQUOR E-COMMERCE & HOME DELIVERY</div>
-      </div>
+<header>
+    <div class="logo">Shaadi.com</div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Browse Matches</a>
+        <a href="#">About Us</a>
+        <a href="#">Contact</a>
+    </nav>
+    <a href="#" class="btn">Register</a>
+</header>
+
+<section class="hero">
+    <h1>Find Your Life Partner Today!</h1>
+    <p>Join millions who found their soulmate on Shaadi.com. Trusted matchmaking for genuine singles—your story starts here.</p>
+    <a href="#" class="btn">Get Started Free</a>
+</section>
+
+<section class="section">
+    <h2>Trending Profiles</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Anjali Patel, 28</h3>
+            <p>Bengaluru | IT Project Manager</p>
+            <p>Adventurous, passionate about travel and culture. Looking for honest partner.</p>
+        </div>
+        <div class="card">
+            <h3>Ankur Bansal, 31</h3>
+            <p>Delhi | Finance Analyst</p>
+            <p>Family-oriented, foodie, loves sports. Seeking simple, caring life-partner.</p>
+        </div>
+        <div class="card">
+            <h3>Shweta Bose, 26</h3>
+            <p>Kolkata | Doctor</p>
+            <p>Creative, values tradition and independence. Wants genuine connection.</p>
+        </div>
     </div>
+</section>
 
-    <!-- Main Grid -->
-    <div class="main-grid">
-
-      <!-- LEFT COLUMN -->
-      <div class="left-column">
-        <h1 class="ecommerce-title">Liquor Store</h1>
-
-        <!-- Card 1: Whisky, Vodka & Rum -->
-        <div class="product-card" onclick="openOrderModal('Whisky, Vodka & Rum')">
-          <div class="card-visual">
-            <svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg">
-              <!-- Whisky Bottle -->
-              <g transform="translate(45,14)">
-                <rect x="16" y="0" width="14" height="18" rx="2" fill="#d4a34a"/>
-                <path d="M14,18 H32 L38,34 V112 H8 V34 Z" fill="#7c3f14" stroke="#f5d38c" stroke-width="1.5"/>
-                <rect x="13" y="54" width="20" height="28" rx="2" fill="#f5e6c8"/>
-                <line x1="16" y1="62" x2="30" y2="62" stroke="#7c3f14" stroke-width="2"/>
-                <line x1="16" y1="70" x2="26" y2="70" stroke="#7c3f14" stroke-width="2"/>
-              </g>
-              <!-- Vodka Bottle -->
-              <g transform="translate(135,12)">
-                <rect x="15" y="0" width="16" height="22" rx="2" fill="#cbd5e1"/>
-                <path d="M13,22 H33 L37,38 V114 H9 V38 Z" fill="#dbeafe" opacity="0.88" stroke="#93c5fd" stroke-width="1.5"/>
-                <rect x="14" y="56" width="18" height="26" fill="#1d4ed8"/>
-                <text x="23" y="73" fill="#fff" font-size="8" text-anchor="middle" font-weight="bold">VODKA</text>
-              </g>
-              <!-- Whisky Glass / Rum -->
-              <g transform="translate(215,52)">
-                <path d="M0,0 H44 L40,62 H4 Z" fill="rgba(217,119,6,0.35)" stroke="#f5d38c" stroke-width="2"/>
-                <path d="M5,24 H39 L37,56 H7 Z" fill="#b45309" opacity="0.85"/>
-                <rect x="10" y="28" width="10" height="10" rx="2" fill="#e2e8f0" opacity="0.5"/>
-              </g>
-            </svg>
-          </div>
-          <div class="card-badge">Whisky, Vodka &amp; Rum</div>
+<section class="section">
+    <h2>Happy Success Stories</h2>
+    <div class="grid">
+        <div class="card">
+            <p>"Thanks to Shaadi.com, I connected with my soulmate in just months—highly trusted!"</p>
+            <strong>Ravi & Sneha - Married June 2024</strong>
         </div>
-
-        <!-- Card 2: Chilled Beer & Ciders -->
-        <div class="product-card" onclick="openOrderModal('Chilled Beer & Ciders')">
-          <div class="card-visual">
-            <svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg">
-              <!-- Beer Mug -->
-              <g transform="translate(48,26)">
-                <path d="M10,0 H52 V82 H10 Z" fill="#f59e0b" stroke="#fde68a" stroke-width="2"/>
-                <path d="M18,14 H44 V68 H18 Z" fill="#b45309" opacity="0.6"/>
-                <path d="M52,18 H68 V62 H52" fill="none" stroke="#fde68a" stroke-width="5"/>
-                <!-- Foam -->
-                <circle cx="16" cy="6" r="10" fill="#fff7ed"/>
-                <circle cx="32" cy="2" r="12" fill="#fff7ed"/>
-                <circle cx="48" cy="7" r="10" fill="#fff7ed"/>
-              </g>
-              <!-- Beer Cans / Bottles -->
-              <g transform="translate(155,22)">
-                <rect x="0" y="10" width="26" height="72" rx="5" fill="#dc2626"/>
-                <rect x="0" y="26" width="26" height="20" fill="#fef08a"/>
-                <rect x="32" y="10" width="26" height="72" rx="5" fill="#16a34a"/>
-                <rect x="32" y="26" width="26" height="20" fill="#fef08a"/>
-                <rect x="64" y="10" width="26" height="72" rx="5" fill="#1d4ed8"/>
-                <rect x="64" y="26" width="26" height="20" fill="#fef08a"/>
-              </g>
-            </svg>
-          </div>
-          <div class="card-badge">Chilled Beer &amp; Ciders</div>
+        <div class="card">
+            <p>"Loved the easy interface and detailed profiles. Genuine people only!"</p>
+            <strong>Pooja - New Delhi</strong>
         </div>
-
-        <!-- Card 3: Wine, Ice & Party Mixers -->
-        <div class="product-card" onclick="openOrderModal('Wine, Ice & Party Mixers')">
-          <div class="card-visual">
-            <svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg">
-              <!-- Red Wine Bottle -->
-              <g transform="translate(55,14)">
-                <rect x="15" y="0" width="14" height="20" rx="2" fill="#7f1d1d"/>
-                <path d="M13,20 H31 L36,36 V112 H8 V36 Z" fill="#450a0a" stroke="#f5d38c" stroke-width="1.5"/>
-                <rect x="12" y="58" width="20" height="26" fill="#fef3c7"/>
-                <line x1="16" y1="66" x2="28" y2="66" stroke="#7f1d1d" stroke-width="2"/>
-                <line x1="16" y1="74" x2="25" y2="74" stroke="#7f1d1d" stroke-width="2"/>
-              </g>
-              <!-- Wine Glass -->
-              <g transform="translate(125,30)">
-                <path d="M10,0 H54 C54,36 42,48 32,50 C22,48 10,36 10,0 Z" fill="rgba(153,27,27,0.55)" stroke="#f5d38c" stroke-width="2"/>
-                <line x1="32" y1="50" x2="32" y2="76" stroke="#f5d38c" stroke-width="3"/>
-                <ellipse cx="32" cy="78" rx="18" ry="4" fill="#f5d38c"/>
-              </g>
-              <!-- Ice Bucket & Mixers -->
-              <g transform="translate(210,42)">
-                <path d="M6,10 H60 L54,68 H12 Z" fill="#94a3b8" stroke="#e2e8f0" stroke-width="2"/>
-                <rect x="16" y="0" width="12" height="12" rx="2" fill="#bae6fd" transform="rotate(-12 16 0)"/>
-                <rect x="34" y="-2" width="12" height="12" rx="2" fill="#e0f2fe"/>
-              </g>
-            </svg>
-          </div>
-          <div class="card-badge">Wine, Ice &amp; Mixers</div>
-        </div>
-      </div>
-
-      <!-- RIGHT COLUMN -->
-      <div class="right-column">
-        <h2 class="main-heading">
-          Liquor<br />
-          E-Commerce<br />
-          Store
-        </h2>
-
-        <div class="gold-divider"></div>
-
-        <ul class="feature-list">
-          <li>Premium Whisky, Vodka, Rum &amp; Gin</li>
-          <li>Chilled Beer, Wine &amp; Party Mixers</li>
-          <li>Fast Home Delivery &amp; Secure Packaging</li>
-          <li>Easy WhatsApp Ordering Facility</li>
-          <li>100% Original Brands &amp; Fair Pricing</li>
-        </ul>
-
-        <div class="btn-group">
-          <button class="cta-btn whatsapp" onclick="openOrderModal('All Liquor Items')">
-            💬 Order on WhatsApp →
-          </button>
-          <button class="cta-btn primary" onclick="openOrderModal('All Liquor Items')">
-            Click Here →
-          </button>
-        </div>
-
-        <div class="disclaimer">
-          🔞 <strong>Warning:</strong> Sale and consumption of alcohol is strictly for persons aged 21+ (or legal drinking age in your state). Drink Responsibly. Alcohol is injurious to health.
-        </div>
-      </div>
-
     </div>
-  </div>
+</section>
 
-  <!-- Order Modal -->
-  <div class="modal-overlay" id="orderModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>Quick Liquor Order</h3>
-        <button class="close-btn" onclick="closeOrderModal()">×</button>
-      </div>
-      <form onsubmit="sendWhatsAppOrder(event)">
-        <div class="form-group">
-          <label>Select Category</label>
-          <select id="categorySelect" required>
-            <option value="All Liquor Items">All Liquor Items</option>
-            <option value="Whisky, Vodka & Rum">Whisky, Vodka &amp; Rum</option>
-            <option value="Chilled Beer & Ciders">Chilled Beer &amp; Ciders</option>
-            <option value="Wine, Ice & Party Mixers">Wine, Ice &amp; Party Mixers</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Your Name</label>
-          <input type="text" id="customerName" placeholder="Enter full name" required />
-        </div>
-        <div class="form-group">
-          <label>Mobile Number</label>
-          <input type="tel" id="customerPhone" placeholder="Enter 10-digit mobile number" required />
-        </div>
-        <div class="form-group">
-          <label>Delivery Address / City</label>
-          <input type="text" id="customerAddress" placeholder="House / Area / City" required />
-        </div>
-        <div class="form-group">
-          <label>Items &amp; Quantity</label>
-          <input type="text" id="orderItems" placeholder="e.g. 2x Whisky 750ml, 1x Beer Pack" required />
-        </div>
+<footer>
+    &copy; 2026 Shaadi.com Clone (Educational Purpose Only)
+</footer>
 
-        <label class="age-check">
-          <input type="checkbox" required />
-          I confirm I am 21+ (legal drinking age)
-        </label>
-
-        <button type="submit" class="submit-btn">Send Order on WhatsApp</button>
-      </form>
-    </div>
-  </div>
-
-  <script>
-    // अपना WhatsApp नंबर यहाँ डालें (देश कोड के साथ, बिना + के)
-    const WHATSAPP_NUMBER = "919999999999";
-
-    function openOrderModal(category) {
-      const modal = document.getElementById('orderModal');
-      const select = document.getElementById('categorySelect');
-      if (category) select.value = category;
-      modal.classList.add('active');
-    }
-
-    function closeOrderModal() {
-      document.getElementById('orderModal').classList.remove('active');
-    }
-
-    function sendWhatsAppOrder(e) {
-      e.preventDefault();
-      const category = document.getElementById('categorySelect').value;
-      const name = document.getElementById('customerName').value;
-      const phone = document.getElementById('customerPhone').value;
-      const address = document.getElementById('customerAddress').value;
-      const items = document.getElementById('orderItems').value;
-
-      const message =
-        `*New Liquor Order - RoyalSpirits*%0A` +
-        `Category: ${encodeURIComponent(category)}%0A` +
-        `Name: ${encodeURIComponent(name)}%0A` +
-        `Phone: ${encodeURIComponent(phone)}%0A` +
-        `Address: ${encodeURIComponent(address)}%0A` +
-        `Items: ${encodeURIComponent(items)}%0A` +
-        `Age Confirmed: 21+`;
-
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, '_blank');
-      closeOrderModal();
-    }
-
-    document.getElementById('orderModal').addEventListener('click', function (e) {
-      if (e.target === this) closeOrderModal();
-    });
-  </script>
 </body>
 </html>
