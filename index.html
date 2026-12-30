@@ -68,102 +68,140 @@ header {
 .hero p { font-size: 17px; color: var(--gray); margin-bottom: 30px; max-width: 540px; }
 .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 .hero-card {
-    background: var(--white); padding: 34px; border-radius: var(--radius);
+    background: var(--white); padding: 24px; border-radius: var(--radius);
     box-shadow: var(--shadow); border-top: 4px solid var(--accent);
 }
 .stat-row { display: flex; gap: 20px; padding-top: 18px; border-top: 1px solid #eef1f4; }
 .stat strong { display: block; font-size: 20px; color: var(--primary); font-weight: 700; }
 .stat span { font-size: 12px; color: var(--gray); }
 
-/* ===== HERO SLIDER (Awareness Slides) ===== */
+/* ===== HERO SLIDER (4 PHOTO SLIDES) ===== */
 .slider-wrap {
-    
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Slideshow</title>
-    <style>
-        .slideshow-container {
-            position: relative;
-            max-width: 100%;
-            margin: auto;
-            overflow: hidden;
-        }
+    position: relative;
+    height: 300px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    background: #eef1f4;
+}
+.slide {
+    display: none;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    animation: slideFade 0.6s ease;
+}
+.slide.active { display: block; }
+@keyframes slideFade {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+.slide-caption {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    background: rgba(31, 45, 61, 0.78);
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    backdrop-filter: blur(4px);
+}
+.slider-dots {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 18px;
+    justify-content: center;
+}
+.slider-dots button {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    background: #d8dee6;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.25s;
+}
+.slider-dots button.active {
+    background: var(--accent);
+    width: 24px;
+    border-radius: 4px;
+}
 
-        .slide {
-            display: none;
-            width: 100%;
-        }
+/* SECTIONS */
+.section { padding: 76px 24px; max-width: 1160px; margin: auto; }
+.section-full { background: var(--light); padding: 76px 24px; }
+.section-full > div { max-width: 1160px; margin: auto; }
+.section h2 { font-size: 32px; text-align: center; margin-bottom: 12px; font-weight: 800; }
+.section-sub {
+    text-align: center; color: var(--gray); margin-bottom: 44px;
+    font-size: 16px; max-width: 600px; margin-left: auto; margin-right: auto;
+}
 
-        .slide img {
-            width: 100%;
-            height: auto;
-            object-fit: contain; /* या cover रखें */
-        }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.card {
+    background: var(--white); padding: 30px; border-radius: var(--radius);
+    box-shadow: 0 3px 14px rgba(31,45,61,0.06); transition: all 0.25s;
+    border: 1px solid #eef1f4;
+}
+.card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: var(--accent); }
+.card .icon { font-size: 30px; margin-bottom: 14px; display: inline-block; }
+.card h3 { font-size: 18px; margin-bottom: 10px; color: var(--primary); font-weight: 700; }
+.card p { font-size: 14px; color: var(--gray); }
 
-        /* स्लाइड्स के लिए एनीमेशन */
-        .fade {
-            animation-name: fade;
-            animation-duration: 2s;
-        }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: step; }
+.step {
+    text-align: center; padding: 28px 18px; background: var(--white);
+    border-radius: var(--radius); box-shadow: 0 3px 14px rgba(31,45,61,0.06);
+}
+.step::before {
+    counter-increment: step; content: counter(step);
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 46px; height: 46px; border-radius: 50%;
+    background: var(--primary); color: var(--white);
+    font-weight: 700; margin-bottom: 14px; font-size: 18px;
+}
+.step h4 { font-size: 16px; margin-bottom: 8px; font-weight: 700; }
+.step p { font-size: 13px; color: var(--gray); }
 
-        @keyframes fade {
-            from {opacity: .4}
-            to {opacity: 1}
-        }
-    </style>
-</head>
-<body>
+.testimonials { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.quote {
+    background: var(--white); padding: 30px; border-radius: var(--radius);
+    box-shadow: 0 3px 14px rgba(31,45,61,0.06); border-left: 4px solid var(--accent);
+}
+.quote p { font-style: italic; color: var(--gray); margin-bottom: 14px; font-size: 15px; }
+.quote strong { font-size: 14px; color: var(--primary); font-weight: 700; }
 
-<div class="slideshow-container">
+.contact {
+    background: linear-gradient(135deg, var(--primary) 0%, #1f4459 100%);
+    color: var(--white); padding: 76px 24px;
+}
+.contact-inner { max-width: 620px; margin: auto; text-align: center; }
+.contact h2 { color: var(--white); font-size: 30px; margin-bottom: 12px; }
+.contact p { color: rgba(255,255,255,0.82); margin-bottom: 30px; font-size: 16px; }
 
-    <div class="slide fade">
-        <img src="./images/1001002616.jpg" alt="Slide 1">
-    </div>
+footer { background: var(--dark); color: #9ca3af; padding: 40px 24px 28px; font-size: 13px; }
+.footer-inner {
+    max-width: 1160px; margin: auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 28px;
+}
+.footer-inner h4 { color: var(--white); margin-bottom: 12px; font-size: 15px; }
+.footer-inner a { display: block; color: #9ca3af; padding: 3px 0; transition: color 0.2s; }
+.footer-inner a:hover { color: var(--accent); }
+.footer-bottom {
+    text-align: center; padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.08); color: #6b7a8f; font-size: 12px;
+}
 
-    <div class="slide fade">
-        <img src="./images/1001002621.webp" alt="Slide 2">
-    </div>
-
-    <div class="slide fade">
-        <img src="./images/1001002624.jpg" alt="Slide 3">
-    </div>
-
-    <div class="slide fade">
-        <img src="./images/1001002619.jpg" alt="Slide 4">
-    </div>
-
-    <div class="slide fade">
-        <img src="./images/1001002611.jpg" alt="Slide 5">
-    </div>
-
-    <div class="slide fade">
-        <img src="./images/1001002711.jpg" alt="Slide 6">
-    </div>
-
-</div>
-
-<script>
-    let slideIndex = 0;
-    showSlides();
-
-    function showSlides() {
-        let i;
-        let slides = document.getElementsByClassName("slide");
-        for (i = 0; i < slides.length; i++) {
-            slides[i].style.display = "none";  
-        }
-        slideIndex++;
-        if (slideIndex > slides.length) {slideIndex = 1}    
-        slides[slideIndex-1].style.display = "block";  
-        setTimeout(showSlides, 3000); // 3 सेकंड में बदलने के लिए
-    }
-</script>
-
-</body>
-</html>
 @media (max-width: 900px) {
     .hero-inner { grid-template-columns: 1fr; gap: 36px; }
     .hero h1 { font-size: 34px; }
@@ -180,6 +218,7 @@ header {
     .section-full { padding: 56px 20px; }
     .hero h1 { font-size: 28px; }
     .section h2 { font-size: 24px; }
+    .slider-wrap { height: 260px; }
 }
 </style>
 </head>
@@ -212,49 +251,42 @@ header {
             </div>
         </div>
 
-        <!-- ===== RIGHT SIDE CARD WITH SLIDER ===== -->
+        <!-- ===== RIGHT SIDE CARD WITH 4 PHOTO SLIDER ===== -->
         <div class="hero-card">
             <div class="slider-wrap">
 
+                <!-- Slide 1 -->
                 <div class="slide active">
-                    <span class="slide-icon">💡</span>
-                    <h3>Divorce Awareness</h3>
-                    <p>Understand your legal rights, the filing process, and the emotional journey — before you take the first step.</p>
+                    <img src="photo1.jpg" alt="Divorce Awareness">
+                    <div class="slide-caption">💡 Divorce Awareness</div>
                 </div>
 
+                <!-- Slide 2 -->
                 <div class="slide">
-                    <span class="slide-icon">👨‍👩‍👧</span>
-                    <h3>Child Custody Awareness</h3>
-                    <p>Know how custody is decided, what courts look for, and how to put your child's wellbeing first.</p>
+                    <img src="photo2.jpg" alt="Child Custody Awareness">
+                    <div class="slide-caption">👨‍👩‍👧 Child Custody Awareness</div>
                 </div>
 
+                <!-- Slide 3 -->
                 <div class="slide">
-                    <span class="slide-icon">⚖️</span>
-                    <h3>Contested Divorce Awareness</h3>
-                    <p>When agreement isn't possible, understand what a contested divorce involves and how to prepare.</p>
+                    <img src="photo3.jpg" alt="Contested Divorce Awareness">
+                    <div class="slide-caption">⚖️ Contested Divorce Awareness</div>
                 </div>
 
+                <!-- Slide 4 -->
                 <div class="slide">
-                    <span class="slide-icon">💰</span>
-                    <h3>Property &amp; Alimony Awareness</h3>
-                    <p>Know your rights around asset division, maintenance, and financial security after separation.</p>
-                </div>
-
-                <div class="slide">
-                    <span class="slide-icon">🤝</span>
-                    <h3>Mediation Awareness</h3>
-                    <p>Resolve disputes respectfully — through mediation that saves time, money, and emotional strain.</p>
+                    <img src="photo4.jpg" alt="Mediation Awareness">
+                    <div class="slide-caption">🤝 Mediation Awareness</div>
                 </div>
 
             </div>
 
-            <!-- DOTS -->
+            <!-- 4 DOTS -->
             <div class="slider-dots">
                 <button class="active" aria-label="Slide 1"></button>
                 <button aria-label="Slide 2"></button>
                 <button aria-label="Slide 3"></button>
                 <button aria-label="Slide 4"></button>
-                <button aria-label="Slide 5"></button>
             </div>
 
             <!-- STATS -->
