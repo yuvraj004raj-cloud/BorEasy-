@@ -1,87 +1,690 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shaadi.com - Clone</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
-        body { background: #f8f9fa; color: #333; }
-        header { background: #fff; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-        .logo { font-size: 24px; font-weight: bold; color: #d6336c; }
-        nav a { margin: 0 15px; text-decoration: none; color: #555; font-size: 14px; }
-        nav a:hover { color: #d6336c; }
-        .btn { background: #d6336c; color: #fff; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 14px; }
-        .hero { background: #ffe3e9; padding: 60px 20px; text-align: center; }
-        .hero h1 { font-size: 36px; margin-bottom: 10px; }
-        .hero p { font-size: 18px; color: #555; margin-bottom: 20px; }
-        .hero .btn { font-size: 16px; padding: 12px 30px; }
-        .section { padding: 40px 20px; max-width: 1100px; margin: auto; }
-        .section h2 { text-align: center; margin-bottom: 30px; font-size: 26px; }
-        .grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
-        .card { background: #fff; border-radius: 10px; padding: 20px; width: 300px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); text-align: center; }
-        .card h3 { margin-bottom: 8px; color: #d6336c; }
-        .card p { font-size: 14px; color: #666; }
-        footer { background: #222; color: #aaa; text-align: center; padding: 20px; font-size: 13px; margin-top: 30px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoveOn | Divorce Made Simple & Respectful</title>
+<style>
+:root {
+    --primary: #2b5d7a;
+    --accent: #e8a87c;
+    --dark: #1f2d3d;
+    --light: #f7f4ef;
+    --gray: #6b7a8f;
+    --white: #ffffff;
+    --radius: 12px;
+    --shadow: 0 6px 24px rgba(31,45,61,0.08);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--dark);
+    background: var(--white);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+
+/* HEADER */
+header {
+    background: var(--white);
+    padding: 16px 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.nav-inner {
+    max-width: 1160px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.5px;
+}
+.logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 26px; align-items: center; }
+.nav-links a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gray);
+    transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--primary); }
+.btn {
+    display: inline-block;
+    background: var(--primary);
+    color: var(--white);
+    padding: 11px 26px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+}
+.btn:hover { background: #1f4459; transform: translateY(-1px); }
+.btn-accent {
+    background: var(--accent);
+    color: var(--dark);
+}
+.btn-accent:hover { background: #d89568; }
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+}
+.btn-outline:hover { background: var(--primary); color: var(--white); }
+
+/* HERO */
+.hero {
+    background: linear-gradient(135deg, #f0f6fa 0%, #fdf6f0 100%);
+    padding: 80px 24px;
+}
+.hero-inner {
+    max-width: 1160px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 56px;
+    align-items: center;
+}
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 14px;
+}
+.hero h1 {
+    font-size: 46px;
+    line-height: 1.15;
+    margin-bottom: 18px;
+    color: var(--dark);
+    font-weight: 800;
+}
+.hero h1 em {
+    color: var(--primary);
+    font-style: normal;
+}
+.hero p {
+    font-size: 17px;
+    color: var(--gray);
+    margin-bottom: 30px;
+    max-width: 540px;
+}
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero-card {
+    background: var(--white);
+    padding: 34px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border-top: 4px solid var(--accent);
+}
+.hero-card h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+    color: var(--primary);
+}
+.hero-card p { font-size: 14px; margin-bottom: 20px; }
+.stat-row {
+    display: flex;
+    gap: 20px;
+    padding-top: 18px;
+    border-top: 1px solid #eef1f4;
+}
+.stat strong {
+    display: block;
+    font-size: 20px;
+    color: var(--primary);
+    font-weight: 700;
+}
+.stat span { font-size: 12px; color: var(--gray); }
+
+/* SECTION */
+.section {
+    padding: 76px 24px;
+    max-width: 1160px;
+    margin: auto;
+}
+.section-full {
+    background: var(--light);
+    padding: 76px 24px;
+}
+.section-full > div {
+    max-width: 1160px;
+    margin: auto;
+}
+.section h2 {
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 12px;
+    font-weight: 800;
+    color: var(--dark);
+}
+.section-sub {
+    text-align: center;
+    color: var(--gray);
+    margin-bottom: 44px;
+    font-size: 16px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+.card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: 0 3px 14px rgba(31,45,61,0.06);
+    transition: all 0.25s;
+    border: 1px solid #eef1f4;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+    border-color: var(--accent);
+}
+.card .icon {
+    font-size: 30px;
+    margin-bottom: 14px;
+    display: inline-block;
+}
+.card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: var(--primary);
+    font-weight: 700;
+}
+.card p { font-size: 14px; color: var(--gray); }
+
+/* STEPS */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    counter-reset: step;
+}
+.step {
+    text-align: center;
+    padding: 28px 18px;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: 0 3px 14px rgba(31,45,61,0.06);
+}
+.step::before {
+    counter-increment: step;
+    content: counter(step);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--white);
+    font-weight: 700;
+    margin-bottom: 14px;
+    font-size: 18px;
+}
+.step h4 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: var(--dark);
+    font-weight: 700;
+}
+.step p { font-size: 13px; color: var(--gray); }
+
+/* PRICING */
+.pricing {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+.price-card {
+    background: var(--white);
+    padding: 32px;
+    border-radius: var(--radius);
+    box-shadow: 0 3px 14px rgba(31,45,61,0.06);
+    border: 2px solid #eef1f4;
+    transition: all 0.25s;
+    position: relative;
+}
+.price-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+.price-card.featured {
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+}
+.price-card.featured::before {
+    content: "Most Popular";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: var(--dark);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.price-card h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+    color: var(--primary);
+}
+.price-card .price {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--dark);
+    margin: 14px 0;
+}
+.price-card .price small {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--gray);
+}
+.price-card ul {
+    list-style: none;
+    margin: 18px 0 24px;
+    padding: 0;
+}
+.price-card li {
+    padding: 6px 0;
+    font-size: 14px;
+    color: var(--gray);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+.price-card li::before {
+    content: "✓";
+    color: var(--primary);
+    font-weight: 700;
+    flex-shrink: 0;
+}
+.price-card .btn { width: 100%; text-align: center; }
+
+/* TESTIMONIALS */
+.testimonials {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+.quote {
+    background: var(--white);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: 0 3px 14px rgba(31,45,61,0.06);
+    border-left: 4px solid var(--accent);
+}
+.quote p {
+    font-style: italic;
+    color: var(--gray);
+    margin-bottom: 14px;
+    font-size: 15px;
+}
+.quote strong {
+    font-size: 14px;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* FAQ */
+.faq-item {
+    background: var(--white);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(31,45,61,0.05);
+    overflow: hidden;
+}
+.faq-item summary {
+    padding: 20px 24px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--dark);
+    font-size: 15px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+    content: "+";
+    font-size: 22px;
+    color: var(--primary);
+    font-weight: 400;
+    line-height: 1;
+}
+.faq-item[open] summary::after { content: "−"; }
+.faq-item p {
+    padding: 0 24px 20px;
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.7;
+}
+
+/* CONTACT */
+.contact {
+    background: linear-gradient(135deg, var(--primary) 0%, #1f4459 100%);
+    color: var(--white);
+    padding: 76px 24px;
+}
+.contact-inner {
+    max-width: 620px;
+    margin: auto;
+    text-align: center;
+}
+.contact h2 { color: var(--white); font-size: 30px; margin-bottom: 12px; }
+.contact p {
+    color: rgba(255,255,255,0.82);
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+.contact form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.contact input, .contact textarea, .contact select {
+    padding: 15px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    background: rgba(255,255,255,0.97);
+    color: var(--dark);
+}
+.contact textarea { min-height: 110px; resize: vertical; }
+.contact .btn-accent {
+    padding: 15px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* FOOTER */
+footer {
+    background: var(--dark);
+    color: #9ca3af;
+    padding: 40px 24px 28px;
+    font-size: 13px;
+}
+.footer-inner {
+    max-width: 1160px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 28px;
+}
+.footer-inner h4 {
+    color: var(--white);
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+.footer-inner a {
+    display: block;
+    color: #9ca3af;
+    padding: 3px 0;
+    transition: color 0.2s;
+}
+.footer-inner a:hover { color: var(--accent); }
+.footer-bottom {
+    text-align: center;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    color: #6b7a8f;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 36px; }
+    .hero h1 { font-size: 34px; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .testimonials { grid-template-columns: 1fr; }
+    .pricing { grid-template-columns: 1fr; }
+    .nav-links a:not(.btn) { display: none; }
+    .footer-inner { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 600px) {
+    .steps { grid-template-columns: 1fr; }
+    .hero { padding: 56px 20px; }
+    .section { padding: 56px 20px; }
+    .section-full { padding: 56px 20px; }
+    .hero h1 { font-size: 28px; }
+    .section h2 { font-size: 24px; }
+}
+</style>
 </head>
 <body>
 
+<!-- HEADER -->
 <header>
-    <div class="logo">Shaadi.com</div>
-    <nav>
-        <a href="#">Home</a>
-        <a href="#">Browse Matches</a>
-        <a href="#">About Us</a>
-        <a href="#">Contact</a>
-    </nav>
-    <a href="#" class="btn">Register</a>
+    <div class="nav-inner">
+        <a href="#" class="logo">Move<span>On</span></a>
+        <nav class="nav-links">
+            <a href="#services">Services</a>
+            <a href="#how">How It Works</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact" class="btn">Start Free</a>
+        </nav>
+    </div>
 </header>
 
+<!-- HERO -->
 <section class="hero">
-    <h1>Find Your Life Partner Today!</h1>
-    <p>Join millions who found their soulmate on Shaadi.com. Trusted matchmaking for genuine singles—your story starts here.</p>
-    <a href="#" class="btn">Get Started Free</a>
-</section>
-
-<section class="section">
-    <h2>Trending Profiles</h2>
-    <div class="grid">
-        <div class="card">
-            <h3>Anjali Patel, 28</h3>
-            <p>Bengaluru | IT Project Manager</p>
-            <p>Adventurous, passionate about travel and culture. Looking for honest partner.</p>
+    <div class="hero-inner">
+        <div>
+            <div class="eyebrow">Divorce Made Simple & Respectful</div>
+            <h1>End one chapter.<br><em>Start your next.</em></h1>
+            <p>MoveOn helps you file for divorce — mutual consent or contested — with clear steps, court-ready documents, and zero confusion. A dignified way to move forward.</p>
+            <div class="hero-actions">
+                <a href="#contact" class="btn">Start Your Confidential Assessment</a>
+                <a href="#how" class="btn-outline">See How It Works</a>
+            </div>
         </div>
-        <div class="card">
-            <h3>Ankur Bansal, 31</h3>
-            <p>Delhi | Finance Analyst</p>
-            <p>Family-oriented, foodie, loves sports. Seeking simple, caring life-partner.</p>
-        </div>
-        <div class="card">
-            <h3>Shweta Bose, 26</h3>
-            <p>Kolkata | Doctor</p>
-            <p>Creative, values tradition and independence. Wants genuine connection.</p>
+        <div class="hero-card">
+            <h3>Support when it matters most</h3>
+            <p>Guided technology that asks the right questions, prevents costly mistakes, and keeps your paperwork compliant.</p>
+            <div class="stat-row">
+                <div class="stat"><strong>100%</strong><span>Confidential</span></div>
+                <div class="stat"><strong>Flat-Fee</strong><span>No surprises</span></div>
+                <div class="stat"><strong>All India</strong><span>Jurisdiction-ready</span></div>
+            </div>
         </div>
     </div>
 </section>
 
-<section class="section">
-    <h2>Happy Success Stories</h2>
-    <div class="grid">
+<!-- SERVICES -->
+<section class="section" id="services">
+    <h2>Everything you need to file with confidence</h2>
+    <p class="section-sub">From mutual consent to contested matters — we cover the essentials so you can focus on your fresh start.</p>
+    <div class="grid-3">
         <div class="card">
-            <p>"Thanks to Shaadi.com, I connected with my soulmate in just months—highly trusted!"</p>
-            <strong>Ravi & Sneha - Married June 2024</strong>
+            <div class="icon">📄</div>
+            <h3>Mutual Consent Divorce</h3>
+            <p>Both partners agree? We prepare your petition, joint statement, and settlement terms — fast and respectful.</p>
         </div>
         <div class="card">
-            <p>"Loved the easy interface and detailed profiles. Genuine people only!"</p>
-            <strong>Pooja - New Delhi</strong>
+            <div class="icon">⚖️</div>
+            <h3>Contested Divorce</h3>
+            <p>When agreement isn't possible, we guide you through filing, evidence, and hearing preparation.</p>
+        </div>
+        <div class="card">
+            <div class="icon">👨‍👩‍👧</div>
+            <h3>Child Custody & Support</h3>
+            <p>Child-focused schedules and fair support frameworks that put your kids first.</p>
+        </div>
+        <div class="card">
+            <div class="icon">💰</div>
+            <h3>Property & Alimony</h3>
+            <p>Clear, fair division of assets, maintenance, and financial settlement guidance.</p>
+        </div>
+        <div class="card">
+            <div class="icon">🤝</div>
+            <h3>Mediation Support</h3>
+            <p>Organize priorities, documents, and talking points before negotiations begin.</p>
+        </div>
+        <div class="card">
+            <div class="icon">📬</div>
+            <h3>Notice & Filing Service</h3>
+            <p>We handle legal notices, court filing, and follow-ups — you just sign and relax.</p>
         </div>
     </div>
 </section>
 
-<footer>
-    &copy; 2026 Shaadi.com Clone (Educational Purpose Only)
-</footer>
+<!-- HOW IT WORKS -->
+<section class="section-full" id="how">
+    <div>
+        <h2>How it works</h2>
+        <p class="section-sub">Four simple steps — guided from start to finish.</p>
+        <div class="steps">
+            <div class="step">
+                <h4>Answer Questions</h4>
+                <p>Our platform asks the right questions in the right order — no legal jargon.</p>
+            </div>
+            <div class="step">
+                <h4>Review Documents</h4>
+                <p>Court-ready forms are generated automatically based on your answers.</p>
+            </div>
+            <div class="step">
+                <h4>File with Confidence</h4>
+                <p>We check jurisdiction compliance before submission to your family court.</p>
+            </div>
+            <div class="step">
+                <h4>Finalize & Move On</h4>
+                <p>Receive clear next steps for your final hearing or decree.</p>
+            </div>
+        </div>
+    </div>
+</section>
 
-</body>
-</html>
+<!-- PRICING -->
+<section class="section" id="pricing">
+    <h2>Simple, transparent pricing</h2>
+    <p class="section-sub">No hidden fees. No hourly surprises. Just clear pricing for your fresh start.</p>
+    <div class="pricing">
+        <div class="price-card">
+            <h3>Starter</h3>
+            <p style="font-size:13px;color:var(--gray);">For mutual consent couples</p>
+            <div class="price">₹4,999<small>/one-time</small></div>
+            <ul>
+                <li>Self-guided questionnaire</li>
+                <li>Auto-filled petition draft</li>
+                <li>Document checklist</li>
+                <li>Email support</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline">Get Started</a>
+        </div>
+        <div class="price-card featured">
+            <h3>Guided</h3>
+            <p style="font-size:13px;color:var(--gray);">Most popular — full support</p>
+            <div class="price">₹14,999<small>/one-time</small></div>
+            <ul>
+                <li>Everything in Starter</li>
+                <li>Legal expert review</li>
+                <li>Court filing assistance</li>
+                <li>Priority phone support</li>
+                <li>Hearing preparation kit</li>
+            </ul>
+            <a href="#contact" class="btn btn-accent">Choose Guided</a>
+        </div>
+        <div class="price-card">
+            <h3>Premier</h3>
+            <p style="font-size:13px;color:var(--gray);">For contested or complex cases</p>
+            <div class="price">₹29,999<small>/one-time</small></div>
+            <ul>
+                <li>Everything in Guided</li>
+                <li>Dedicated case manager</li>
+                <li>Mediation coordination</li>
+                <li>Document courier & filing</li>
+                <li>Post-decree compliance help</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline">Talk to Us</a>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="stories">
+    <h2>Trusted by people starting over</h2>
+    <p class="section-sub">Real stories from users who found a calmer way forward.</p>
+    <div class="testimonials">
+        <div class="quote">
+            <p>"The guided process made a stressful situation feel manageable. I always knew what to do next — and I never felt judged."</p>
+            <strong>— Sarah M., Bengaluru</strong>
+        </div>
+        <div class="quote">
+            <p>"No hidden fees, no confusing forms. It was exactly the clarity I needed during a difficult time."</p>
+            <strong>— James R., Delhi</strong>
+        </div>
+        <div class="quote">
+            <p>"I didn't know where to start. MoveOn broke the whole thing into small steps. I filed in 3 weeks."</p>
+            <strong>— Priya K., Mumbai</strong>
+        </div>
+        <div class="quote">
+            <p>"Respectful, private and honest. That's all I wanted. That's what I got."</p>
+            <strong>— Anil D., Pune</strong>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+    <h2>Frequently asked questions</h2>
+    <p class="section-sub">Clear answers to the questions people ask before starting.</p>
+
+    <details class="faq-item">
+        <summary>Do I need a lawyer to use this platform?</summary>
+        <p>No. Our guided technology is designed for people who want a straightforward, uncontested divorce without retaining a traditional attorney. For complex or contested situations, we recommend legal advice — and we can connect you to an empanelled lawyer.</p>
+    </details>
+
+    <details class="faq-item">
+        <summary>Is my information confidential?</summary>
+        <p>Yes. Your intake and documents are private. We use secure systems and never share your information without your consent. Everything is encrypted in transit and at rest.</p>
+    </details>
+
+    <details class="faq-item">
+        <summary>Which courts and jurisdictions do you support?</summary>
+        <p>We support family courts across major Indian cities, including district courts and High Court jurisdictions. Our forms are generated for the specific court you're filing in.</p>
+    </details>
+
+    <details class="faq-item">
+        <summary>How long does a mutual consent divorce take?</summary>
+        <p>Usually 6–18 months depending on your court's timeline. With mutual consent, both partners file a joint petition, appear for two hearings (usually 6 months apart), and receive the decree after the cooling-off period.</p>
+    </details>
+
+    <details class="faq-item">
+        <summary>How much does it cost?</summary>
+        <p>Pricing is transparent and flat-fee based. You'll see your exact cost before you commit — no surprise hourly bills. Court fees and notary charges are extra and clearly listed upfront.</p>
+    </details>
+
+    <details class="faq-item">
+        <summary>Can my partner refuse to sign?</summary>
+        <p>If both partners don't agree, it becomes a contested divorce. We still help — our Contested Divorce service guides you through filing, evidence collection, and hearing preparation.</p>
+    </details>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <div class="conta
